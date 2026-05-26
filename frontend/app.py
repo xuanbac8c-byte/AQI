@@ -204,7 +204,20 @@ if "province" in st.query_params:
         st.session_state.selected_province = clicked_province
 
     st.query_params.clear()
-
+# Gọi hàm tạo bản đồ từ visualize.py
+    m = create_map(st.session_state.selected_province)
+    
+    # Tạo một container trống để đảm bảo Streamlit chỉ vẽ đúng 1 bản đồ tại đây
+    map_container = st.empty()
+    
+    with map_container:
+        st_folium(
+            m,
+            width=None,
+            height=800,
+            returned_objects=[],  # Không cho phép gửi ngược dữ liệu tương tác để tránh lặp vô hạn
+            key="stable_vietnam_map"  # GIỮ CỐ ĐỊNH KEY để không bị đẻ thêm bản đồ thứ hai
+        )
 # ===== Canh bao Nguong~ =======
 if st.session_state.selected_province:
     selected_data = gdf[gdf['NAME_1'] == st.session_state.selected_province]

@@ -1,72 +1,34 @@
-# AirWatch GIS real-time
+# AirWatch – Giám sát chất lượng không khí Việt Nam (Real-time GIS)
 
-Tài liệu hướng dẫn cài đặt và chạy dự án trên Windows.
-
-### Yêu cầu hệ thống
-- Python 3.10+ đã cài đặt (`py -3 --version` để kiểm tra)
-- Git (tùy chọn nếu bạn cần clone dự án)
-- PowerShell hoặc Command Prompt
-
-### 1) Tạo môi trường ảo và cài đặt phụ thuộc
-Trong thư mục gốc dự án (`C:\Do_An_Chuyen_Nganh\AQI`):
-
-```bash
-py -3 -m venv env
-./env/Scripts/Activate.ps1
-pip install -r requirements.txt
-```
-
-Nếu PowerShell chặn script khi kích hoạt, chạy tạm thời:
-
-```bash
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-./env/Scripts/Activate.ps1
-```
-
-### 2) Cấu hình
-- Mở file `config.py` ở thư mục gốc và thêm các thông số/API key cần thiết (ví dụ: khóa truy cập dịch vụ AQI, thông tin kết nối, v.v.).
-
-### 3) Chuẩn bị dữ liệu
-- Tải/bổ sung bộ shapefile vào `data/raw` (các tệp thường gồm: `.shp`, `.dbf`, `.shx`, khuyến nghị kèm `.prj`, `.cpg`).
-- Tạo thư mục đầu ra nếu chưa có:
-
-```bash
-mkdir data/processed
-```
-
-### 4) Chạy thu thập và xử lý dữ liệu
-- Thu thập AQI thời gian thực:
-
-```bash
-py backend/fetch_aqi.py
-```
-
-- Xử lý dữ liệu (nếu dự án có script tương ứng):
-
-```bash
-py backend/data_processing.py
-py -m backend.data_processing
-```
-
-### 5) Khởi chạy ứng dụng
-- Chạy ứng dụng chính (nếu áp dụng):
-
-```bash
-py run.py
-```
-
-- Tùy chọn: bật lịch (scheduler) trên Windows:
-
-```bash
-start start_scheduler.bat
-```
-
-### Thư mục và log
-- Nhật ký hệ thống (nếu có) được lưu trong thư mục `logs`.
-
-### Gỡ lỗi nhanh
-- Lỗi kích hoạt môi trường ảo trên PowerShell: dùng lệnh `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` rồi kích hoạt lại.
-- Nếu thiếu thư viện: đảm bảo đã kích hoạt môi trường ảo và chạy `pip install -r requirements.txt`.
+Ứng dụng webgis giám sát chỉ số chất lượng không khí (AQI) thời gian thực tại các tỉnh thành Việt Nam, kết hợp thuật toán nội suy không gian (IDW) hiển thị trực quan dữ liệu lên bản đồ.
 
 ---
-Mọi thắc mắc hoặc góp ý, vui lòng cập nhật trong `docs/` hoặc tạo issue trên repository.
+
+## 💻 Yêu cầu hệ thống trước khi cài đặt
+* **Hệ điều hành:** Windows 10 / 11.
+* **Ngôn ngữ:** Python phiên bản **3.10** hoặc **3.11** (Lưu ý tích chọn *“Add Python to PATH”* khi cài đặt).
+* **Công cụ Terminal:** PowerShell hoặc Command Prompt (Khuyến khích chạy bằng quyền Administrator).
+
+---
+
+## 🚀 Các bước cài đặt và khởi chạy dự án trên máy mới
+
+### Bước 1: Mở thư mục dự án và khởi tạo môi trường ảo
+Mở PowerShell tại thư mục gốc của dự án (`D:\Do an\AQI`) và chạy lệnh tạo môi trường ảo độc lập `env`:
+```powershell
+python -m venv env
+
+### Bước 2: Kích hoạt môi trường ảo (Virtual Environment)
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
+.\env\Scripts\Activate.ps1
+
+### Bước 3: Cài đặt toàn bộ các thư viện phụ thuộc
+```powershell
+pip install streamlit streamlit-folium geopandas pandas folium plotly requests python-decouple unidecode pyogrio shapely pyproj
+
+### Bước 4: Chạy tiến trình thu thập và xử lý nội suy dữ liệu (Backend)
+```powershell
+python -m backend.data_processing
+
+### Bước 5: Khởi chạy giao diện ứng dụng Webgis (Frontend)
